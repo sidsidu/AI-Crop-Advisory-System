@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Crop Advisory System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="branding">
+       
+        <div>
+          <h1>AI Crop Advisory System</h1>
+          
+        </div>
+      </div>
+
+      <div class="controls">
+        <label for="lang" class="sr-only">Language</label>
+        <select id="lang" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="ta">Tamil</option>
+          <option value="te">Telugu</option>
+          <option value="bn">Bengali</option>
+        </select>
+      </div>
+    </header>
+
+    <section id="introSection" class="card center">
+      <h2>Personalized crop advice — fast</h2>
+      <p>Enter soil details and past crops get recommendations instantly.</p>
+      <button id="startBtn" class="btn primary">Start</button>
+    </section>
+
+    <section id="inputSection" class="card hidden">
+      <h3>Step 1 — Soil & location</h3>
+
+      <div class="row">
+        <label for="soilPh">Soil pH</label>
+        <input type="number" step="0.1" id="soilPh" placeholder="e.g. 6.5" />
+      </div>
+
+      <div class="row">
+        <label for="soilMoisture">Soil moisture (%)</label>
+        <input type="number" id="soilMoisture" placeholder="e.g. 45" />
+      </div>
+
+      <div class="row">
+        <label for="location">Location</label>
+        <input type="text" id="location" placeholder="City or GPS (optional)" />
+      </div>
+
+      <div class="row">
+        <label for="pastCrops">Previous crops (comma separated)</label>
+        <input type="text" id="pastCrops" placeholder="wheat, maize" />
+      </div>
+
+      <div class="actions">
+        <button id="getAdviceBtn" class="btn primary">Get Crop Advice</button>
+        <button id="backBtn" class="btn neutral">Back</button>
+      </div>
+    </section>
+
+    <section id="adviceSection" class="card hidden">
+      <h3>Recommended crops</h3>
+      <div id="adviceOutput" class="adviceBox" aria-live="polite"></div>
+      <div class="actions">
+        <button id="chatBtn" class="btn">Ask AI Assistant</button>
+        <button id="againBtn" class="btn neutral">Try again</button>
+      </div>
+    </section>
+
+    <section id="chatSection" class="card hidden">
+      <h3>AI Chat Assistant</h3>
+      <div id="chatBox" class="chatBox" role="log" aria-live="polite"></div>
+
+      <div class="chatRow">
+        <input id="chatInput" type="text" placeholder="Ask your question..." />
+        <button id="sendChatBtn" class="btn primary">Send</button>
+      </div>
+
+      <div class="actions">
+        <button id="closeChatBtn" class="btn neutral">Close Chat</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <small>Designed for demos • Keep data local or connect your API in <code>script.js</code></small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
